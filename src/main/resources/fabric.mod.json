@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "spear_mace_combo",
+  "version": "${version}",
+  "name": "Spear Mace Combo",
+  "description": "Nach einem Speer-Treffer auf einen Spieler automatisch auf den Mace wechseln und zuschlagen.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.spearmace.SpearMaceCombo"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
