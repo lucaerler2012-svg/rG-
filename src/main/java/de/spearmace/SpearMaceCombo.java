@@ -5,7 +5,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -13,11 +12,11 @@ import net.minecraft.world.item.Items;
 public class SpearMaceCombo implements ClientModInitializer {
 
     // Einstellungen
-    private static final double SPEAR_HIT_RANGE = 6.0;  // Spieler in dieser Entfernung zaehlen als "vom Speer getroffen"
-    private static final double MACE_REACH = 3.0;       // Mace-Reichweite
-    private static final int MIN_DELAY_TICKS = 3;       // kurze Pause nach dem Wechsel
-    private static final int TIMEOUT_TICKS = 80;        // danach wird der Combo-Versuch abgebrochen
-    private static final boolean WAIT_FOR_COOLDOWN = true; // true = erst bei vollem Mace-Cooldown schlagen
+    private static final double SPEAR_HIT_RANGE = 6.0;
+    private static final double MACE_REACH = 3.0;
+    private static final int MIN_DELAY_TICKS = 3;
+    private static final int TIMEOUT_TICKS = 80;
+    private static final boolean WAIT_FOR_COOLDOWN = true;
 
     private boolean waiting = false;
     private int ticks = 0;
@@ -62,7 +61,6 @@ public class SpearMaceCombo implements ClientModInitializer {
         if (me.distanceTo(target) > MACE_REACH) return;
 
         mc.gameMode.attack(me, target);
-        me.swing(InteractionHand.MAIN_HAND);
         waiting = false;
     }
 
